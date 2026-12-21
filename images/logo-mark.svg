@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Christ Community Church">
+  <defs>
+    <path id="q" d="M107 4.256A96 96 0 0 1 195.744 93H145.464A46 46 0 0 0 107 54.536Z"/>
+    <!-- Ornament: tip at origin, pointing toward the centre; body extends upward -->
+    <g id="o">
+      <path d="M0 0C-4.5-7-6-14-0.5-24C0.2-25.2 0.2-25.2 0.5-24C6-14 4.5-7 0 0Z"/>
+      <path d="M-1.2-5.5C-6.5-6.5-12.5-9-14.5-17.5C-9.5-14.5-5.5-13-2.2-11.5Z"/>
+      <path d="M1.2-5.5C6.5-6.5 12.5-9 14.5-17.5C9.5-14.5 5.5-13 2.2-11.5Z"/>
+    </g>
+  </defs>
+  <g fill="#808285">
+    <use href="#q" transform="rotate(90 100 100)"/>
+    <use href="#q" transform="rotate(180 100 100)"/>
+    <use href="#q" transform="rotate(270 100 100)"/>
+  </g>
+  <use href="#q" fill="#B3232F"/>
+  <g fill="#808285">
+    <use href="#o" transform="translate(109 91) rotate(45) scale(1.15)"/>
+    <use href="#o" transform="translate(109 109) rotate(135) scale(1.15)"/>
+    <use href="#o" transform="translate(91 109) rotate(225) scale(1.15)"/>
+    <use href="#o" transform="translate(91 91) rotate(315) scale(1.15)"/>
+  </g>
+</svg>
