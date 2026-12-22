@@ -1,7 +1,8 @@
 // Shared header, footer, and interactive pieces. Menu items are edited here, once, for every page.
 
-// The logo links home, so "Home" isn't listed. Visit is the header button (CTA).
+// Visit is the header button (CTA).
 const NAV = [
+  { href: "index.html", label: "Home" },
   { href: "about.html", label: "About" },
   { href: "beliefs.html", label: "Beliefs" },
   { href: "ministries.html", label: "Ministries" },
@@ -146,21 +147,26 @@ function renderNextService() {
   setInterval(update, 30000);
 }
 
+// Today's date at the church as YYYY-MM-DD, so "until" items stay up through the whole last day
+const todayAtChurch = () => {
+  const d = nowInChurchTime(), two = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+};
+
 // ---------- Announcements ----------
 function renderAnnouncements() {
   const el = $("#announcements");
   if (!el) return;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayAtChurch();
   const items = ANNOUNCEMENTS.filter(a => !a.until || a.until >= today);
   if (!items.length) {
     el.innerHTML = `<p class="notice">No announcements this week. Questions? Email <a href="mailto:${SITE.email}">${esc(SITE.email)}</a>.</p>`;
     return;
   }
-  el.classList.add("announce-slider");
-  slideshow(el, items.map(a => {
+  el.innerHTML = items.map(a => {
     const d = toDate(a.date);
     return `
-      <article class="announce slide">
+      <article class="announce">
         <div class="date-chip" aria-label="${fmtDate(a.date)}"><span>${d.toLocaleDateString("en-US", { month: "short" })}</span><strong>${d.getDate()}</strong></div>
         <div>
           <h3>${esc(a.title)}</h3>
@@ -168,14 +174,14 @@ function renderAnnouncements() {
           ${a.link ? `<a class="text-link" href="${a.link}">${esc(a.linkText || "Learn more")}</a>` : ""}
         </div>
       </article>`;
-  }), "Announcements", "announcement");
+  }).join("");
 }
 
 // ---------- Home page banner (FEATURED in data.js) ----------
 function renderFeatured() {
   const el = $("#featured");
   if (!el) return;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayAtChurch();
   const items = (typeof FEATURED === "undefined" ? [] : FEATURED).filter(f => f.image && (!f.until || f.until >= today));
   if (!items.length) { el.closest("section")?.remove(); return; }
   slideshow(el, items.map((f, i) => {
@@ -194,7 +200,7 @@ function renderFeatured() {
   }), "Featured", "slide");
 }
 
-// ---------- Slideshow (used by the banner and announcements) ----------
+// ---------- Slideshow (used by the banner) ----------
 // All slides share one grid cell, so the box keeps the tallest slide's height and nothing jumps.
 function slideshow(el, slidesHtml, label, noun) {
   const n = slidesHtml.length;
@@ -205,7 +211,7 @@ function slideshow(el, slidesHtml, label, noun) {
       <button class="slide-btn prev" aria-label="Previous ${noun}">&#8592;</button>
       <div class="slide-dots">${slidesHtml.map((_, i) => `<button class="slide-dot" aria-label="Show ${noun} ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>
       <button class="slide-btn next" aria-label="Next ${noun}">&#8594;</button>
-      <span class="slide-count" aria-live="polite">1 / ${n}</span>
+      <span class="visually-hidden slide-count" aria-live="polite"></span>
       <button class="slide-btn pause" aria-label="Pause slideshow">&#10074;&#10074;</button>
     </div>` : ""}`;
   el.classList.add("slider");
@@ -225,8 +231,9 @@ function slideshow(el, slidesHtml, label, noun) {
   const show = i => {
     cur = (i + n) % n;
     slides.forEach((s, j) => s.hidden = j !== cur);
-    dots.forEach((d, j) => d.toggleAttribute("aria-current", j === cur));
-    count.textContent = `${cur + 1} / ${n}`;
+    dots.forEach((d, j) => j === cur ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+    // Tell screen readers about the change only when the visitor caused it, not on every autoplay tick
+    count.textContent = paused || hovering ? `${noun} ${cur + 1} of ${n}` : "";
   };
   const schedule = () => { clearInterval(timer); if (!paused && !hovering) timer = setInterval(() => show(cur + 1), 7000); };
   const setPaused = p => {

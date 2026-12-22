@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // EDIT THIS FILE to update the site. You shouldn't need to touch
 // the HTML pages for routine updates.
 // ============================================================
@@ -26,7 +26,7 @@ const SITE = {
   podcast: "https://itunes.apple.com/us/podcast/christ-community-olney/id1435948433"
 };
 
-// Home page banner slideshow, shown at the top of the home page in this order.
+// Home page banner slideshow, shown below the welcome section in this order.
 // image: put the picture in the images/slides folder. Use a 16:9 image (1600 × 900 is ideal).
 // alt: describe the picture for people who can't see it (or repeat the text written on it).
 // label, title, text, link, linkText: all optional. Leave title and text "" to show only the picture;
@@ -41,16 +41,6 @@ const FEATURED = [
     text: "A sentence or two about the series. Replace this picture with the series artwork.",
     link: "sermons.html",
     linkText: "Watch the latest sermon",
-    until: ""
-  },
-  {
-    image: "images/slides/welcome-placeholder.svg",
-    alt: "Christ Community Church",
-    label: "Sundays at 11:00 AM",
-    title: "You're welcome here",
-    text: "Join us for worship this Sunday. Here's what to expect on your first visit.",
-    link: "visit.html",
-    linkText: "Plan your visit",
     until: ""
   },
   {
