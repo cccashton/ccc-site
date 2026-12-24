@@ -34,24 +34,24 @@ const SITE = {
 // until: optional. The slide hides itself after this date (YYYY-MM-DD).
 const FEATURED = [
   {
-    image: "images/slides/sermon-placeholder.svg",
-    alt: "Sermon series artwork",
+    image: "images/slides/deliver-us-exodus.webp",
+    alt: "Deliver Us: The Book of Exodus, a sermon series at Christ Community Church",
     label: "Current sermon series",
-    title: "Sermon series title",
-    text: "A sentence or two about the series. Replace this picture with the series artwork.",
+    title: "Deliver Us: The Book of Exodus",
+    text: "Catch up on our series through Exodus, or join us this Sunday at 11:00 AM.",
     link: "sermons.html",
-    linkText: "Watch the latest sermon",
+    linkText: "Watch the sermons",
     until: ""
   },
   {
-    image: "images/slides/event-placeholder.svg",
-    alt: "Upcoming event",
-    label: "Coming up",
-    title: "Event or announcement",
-    text: "Use a slide for a big event, like a Christmas Eve service or a church picnic.",
-    link: "",
-    linkText: "",
-    until: ""
+    image: "images/slides/christmas-eve-2026.webp",
+    alt: "Christmas Eve Candlelight Service, December 24 at 6:00 PM. All are welcome. 17826 New Hampshire Ave, Ashton, MD",
+    label: "December 24 at 6:00 PM",
+    title: "Christmas Eve Candlelight Service",
+    text: "All are welcome. Join us at 17826 New Hampshire Avenue in Ashton.",
+    link: "visit.html",
+    linkText: "Plan your visit",
+    until: "2026-12-24"
   }
 ];
 
@@ -59,20 +59,20 @@ const FEATURED = [
 // "until" is optional: the announcement hides itself after that date (YYYY-MM-DD).
 const ANNOUNCEMENTS = [
   {
-    title: "Sample announcement",
-    date: "2026-11-29",
-    until: "",
-    text: "Replace this with a real announcement in js/data.js. Keep it to a few sentences.",
+    title: "Greye's Birthday Party and Church Fellowship Meal",
+    date: "2026-12-27",
+    until: "2026-12-27",
+    text: "Sunday, December 27, immediately after the service.",
     link: "",
     linkText: ""
   },
   {
-    title: "Another sample announcement",
-    date: "2026-11-22",
-    until: "",
-    text: "Announcements can include a link, like a sign-up form.",
-    link: "visit.html",
-    linkText: "Plan a visit"
+    title: "Men's Bible Study",
+    date: "2027-01-02",
+    until: "2027-01-02",
+    text: "Saturday, January 2 at 8:30 AM.",
+    link: "",
+    linkText: ""
   }
 ];
 

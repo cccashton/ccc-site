@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GitHub shows this page for any address that doesn't exist, at any depth, so links start from the site root. -->
+  <base href="/">
+  <title>Page not found | Christ Community Church, Ashton MD</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Sends addresses from the old WordPress site to the matching new page.
+    // The first match wins, so specific addresses come before general ones.
+    (function () {
+      var moved = [
+        [/^\/about-us\/(elders-and-deacons)$/, "about.html#leadership"],
+        [/^\/about-us\/(staff-and-ministry-leaders)$/, "about.html#staff"],
+        [/^\/about-us\/statement-of-faith$/, "beliefs.html#statement-of-faith"],
+        [/^\/about-us\/church-covenant$/, "beliefs.html#covenant"],
+        [/^\/about-us\/additional-documents$/, "beliefs.html#documents"],
+        [/^\/(about-us|about)(\/|$)/, "about.html"],
+        [/^\/beliefs$/, "beliefs.html"],
+        [/^\/ministries\/children$/, "ministries.html#children"],
+        [/^\/ministries\/youth$/, "ministries.html#youth"],
+        [/^\/ministries\/young-adult$/, "ministries.html#young-adults"],
+        [/^\/ministries\/young-adult-copy$/, "ministries.html#senior-adults"], // the old address for Senior Adults
+        [/^\/(ministries|our-ministries)(\/|$)/, "ministries.html"],
+        [/^\/(sermon-archive|sermons)(\/|$)/, "sermons.html"],
+        [/^\/our-resources\/reading-group/, "resources.html#reading-group"],
+        [/^\/(our-resources|resources|category\/resources)(\/|$)/, "resources.html"],
+        [/^\/(visit-us|visit-us-copy|visit|contact|giving)(\/|$)/, "visit.html"],
+        [/^\/calendar(\.html)?(\/|$)/, "index.html"]
+      ];
+      var path = location.pathname.toLowerCase().replace(/\/+$/, "");
+      for (var i = 0; i < moved.length; i++) {
+        if (moved[i][0].test(path)) { location.replace("/" + moved[i][1]); return; }
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Page not found</h1>
+        <p>We have a new website, and this page has moved or no longer exists.</p>
+      </div>
+    </section>
+    <div class="container">
+      <section>
+        <h2>Try one of these</h2>
+        <div class="btn-row">
+          <a class="btn" href="index.html">Go to the home page</a>
+          <a class="btn soft" href="sermons.html">Sermons</a>
+          <a class="btn soft" href="visit.html">Visit and contact</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    // With <base>, a plain "#main" would leave this page, so point the skip link back at it.
+    document.querySelector(".skip-link").href = location.pathname + location.search + "#main";
+  </script>
+</body>
+</html>
