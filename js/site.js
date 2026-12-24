@@ -263,6 +263,9 @@ function slideshow(el, slidesHtml, label, noun) {
 }
 
 // ---------- Sermons ----------
+const SERMONS_PER_PAGE = 10; // how many the Sermons page shows at first, and adds with each "Show older sermons"
+const SERIES_BUTTONS = 5;     // newest series that get a button; older ones are found by search
+
 function parseYouTube(url) {
   if (!url) return null;
   try {
@@ -331,28 +334,48 @@ function renderSermons() {
   if (latest && SERMONS.length) latest.innerHTML = sermonCard(SERMONS[0], 0);
   if (!list) return;
 
-  const search = $("#sermon-search"), speakerSel = $("#speaker-filter"), chips = $("#series-chips"), count = $("#result-count");
+  const search = $("#sermon-search"), speakerSel = $("#speaker-filter"), chips = $("#series-chips"), count = $("#result-count"),
+    yearSel = $("#year-filter"), more = $("#sermons-more");
   [...new Set(SERMONS.map(s => s.speaker))].forEach(sp => speakerSel.add(new Option(sp, sp)));
-  const series = ["All", ...new Set(SERMONS.map(s => s.series).filter(Boolean))];
-  let activeSeries = "All";
+  const series = ["All", ...[...new Set(SERMONS.map(s => s.series).filter(Boolean))].slice(0, SERIES_BUTTONS)];
+  let activeSeries = "All", limit = SERMONS_PER_PAGE;
+  const years = [...new Set(SERMONS.map(s => s.date.slice(0, 4)))].sort().reverse();
+  years.forEach(y => yearSel.add(new Option(y, y)));
+  yearSel.hidden = years.length < 2;
   chips.innerHTML = series.map(s => `<button class="chip" aria-pressed="${s === "All"}">${esc(s)}</button>`).join("");
   chips.addEventListener("click", e => {
     const c = e.target.closest(".chip");
     if (!c) return;
     activeSeries = c.textContent;
     $$(".chip", chips).forEach(x => x.setAttribute("aria-pressed", x === c));
-    draw();
+    restart();
   });
   const draw = () => {
-    const q = search.value.trim().toLowerCase(), sp = speakerSel.value;
+    const q = search.value.trim().toLowerCase(), sp = speakerSel.value, yr = yearSel.value;
     const items = SERMONS.map((s, i) => [s, i]).filter(([s]) =>
-      (!sp || s.speaker === sp) && (activeSeries === "All" || s.series === activeSeries) &&
+      (!sp || s.speaker === sp) && (!yr || s.date.startsWith(yr)) && (activeSeries === "All" || s.series === activeSeries) &&
       [s.title, s.passage, s.series, s.speaker].join(" ").toLowerCase().includes(q));
-    list.innerHTML = items.map(([s, i]) => sermonCard(s, i)).join("") || `<p class="notice">No sermons match that search. Try a book of the Bible, like "Exodus".</p>`;
-    count.textContent = `${items.length} of ${SERMONS.length} sermons`;
+    list.innerHTML = items.slice(0, limit).map(([s, i]) => sermonCard(s, i)).join("") || `<p class="notice">No sermons match that search. Try a book of the Bible, like "Exodus".</p>`;
+    const shown = Math.min(limit, items.length), filtered = q || sp || yr || activeSeries !== "All";
+    count.textContent = filtered
+      ? `${items.length} matching sermon${items.length === 1 ? "" : "s"}${shown < items.length ? `, showing the newest ${shown}` : ""}`
+      : shown < items.length ? `Showing the ${shown} most recent of ${items.length} sermons` : `${items.length} sermons`;
+    more.hidden = shown >= items.length;
+    more.textContent = "Show older sermons";
   };
-  search.addEventListener("input", draw);
-  speakerSel.addEventListener("change", draw);
+  // A new search or filter goes back to the first page of results
+  const restart = () => { limit = SERMONS_PER_PAGE; draw(); };
+  more.addEventListener("click", () => {
+    const first = limit;
+    limit += SERMONS_PER_PAGE;
+    draw();
+    // Keep keyboard and screen reader users at the first sermon that was just added
+    const next = list.children[first], target = next && ($(".thumb", next) || next);
+    if (target) { if (target === next) next.tabIndex = -1; target.focus({ preventScroll: true }); }
+  });
+  search.addEventListener("input", restart);
+  speakerSel.addEventListener("change", restart);
+  yearSel.addEventListener("change", restart);
   draw();
 }
 

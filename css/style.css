@@ -155,7 +155,7 @@ section[id] { scroll-margin-top: 150px; }
 .sermon-card .series { color: var(--red); font-weight: 500; margin-right: 6px; }
 .sermon-card .series::after { content: " ·"; color: var(--muted); }
 .sermon-card audio { width: 100%; }
-.filters { display: flex; gap: 12px; margin: 8px 0 18px; flex-wrap: wrap; }
+.filters { display: flex; gap: 12px; margin: 40px 0 18px; flex-wrap: wrap; }
 .filters input, .filters select { padding: 11px 14px; border: 1px solid #cfd1d4; border-radius: 4px; font: inherit; font-size: .95rem; background: var(--paper); color: var(--ink); }
 .filters input:focus, .filters select:focus { outline: none; border-color: var(--ink); }
 .filters input { flex: 1; min-width: 220px; }
@@ -164,6 +164,8 @@ section[id] { scroll-margin-top: 150px; }
 .chip:hover { border-color: #c9cbce; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .result-count { color: var(--muted); font-size: .9rem; }
+.show-more { text-align: center; margin-top: 40px; }
+.show-more .btn.soft:hover { background: var(--tint); }
 
 /* Video modal */
 .video-modal { border: 0; padding: 0; width: min(960px, 94vw); background: transparent; }

@@ -32,10 +32,12 @@
         <div class="filters">
           <input id="sermon-search" type="search" placeholder="Search by title, passage, or speaker" aria-label="Search sermons">
           <select id="speaker-filter" aria-label="Filter by speaker"><option value="">All speakers</option></select>
+          <select id="year-filter" aria-label="Filter by year" hidden><option value="">All years</option></select>
         </div>
         <div class="chips" id="series-chips" role="group" aria-label="Filter by series"></div>
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <div id="sermon-list" class="sermon-grid"></div>
+        <div class="show-more"><button class="btn soft" id="sermons-more" hidden></button></div>
       </section>
       <section>
         <h2>More ways to listen</h2>
